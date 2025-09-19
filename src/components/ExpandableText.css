@@ -1,0 +1,94 @@
+
+.expandable-text {
+  margin: 0;
+}
+
+.text-content {
+  margin: 0 0 8px 0;
+  line-height: 1.6;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), overflow 0.4s ease;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.text-content.truncated::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.6em;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-secondary) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] .text-content.truncated::after {
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-primary) 100%);
+}
+
+.text-content.expanded::after {
+  opacity: 0;
+}
+
+.expand-toggle {
+  background: transparent;
+  border: none;
+  color: var(--accent-primary);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-top: 4px;
+  transition: all 0.3s ease;
+  outline: none;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+
+.expand-toggle:hover {
+  background-color: rgba(44, 116, 179, 0.1);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .expand-toggle:hover {
+  background-color: rgba(44, 116, 179, 0.2);
+}
+
+.expand-toggle:active {
+  transform: scale(0.95);
+}
+
+.expand-toggle.expanded {
+  transform: rotate(180deg);
+}
+
+.chevron {
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .text-content {
+    font-size: 0.95rem;
+  }
+
+  .expand-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chevron {
+    font-size: 0.9rem;
+  }
+}

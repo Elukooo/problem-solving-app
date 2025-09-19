@@ -1,0 +1,224 @@
+
+.reflection {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.controls-section {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background: var(--bg-primary);
+  padding: 16px 32px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cancel-button {
+  background: var(--bg-tertiary);
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+}
+
+.cancel-button:hover {
+  background: var(--danger);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.reflection h2 {
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.025em;
+}
+
+.reflection p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  margin: 0 0 40px 0;
+  line-height: 1.6;
+}
+
+.reflection-form {
+  background: var(--bg-primary);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 40px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.reflection-form:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.question-section {
+  margin-bottom: 40px;
+  text-align: left;
+  padding: 0 20px;
+}
+
+.question-section:last-child {
+  margin-bottom: 0;
+}
+
+.question-section h3 {
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.question-section h3::before {
+  content: '💭';
+  font-size: 1.25rem;
+}
+
+.entry-wrapper {
+  position: relative;
+}
+
+.reflection-input {
+  width: 100%;
+  padding: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  box-sizing: border-box;
+  resize: none;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+  line-height: 1.6;
+  min-height: 120px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  hyphens: auto;
+}
+
+.reflection-input:focus {
+  border-color: var(--accent-primary);
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+.reflection-input::placeholder {
+  color: var(--text-muted);
+}
+
+.expand-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  outline: none;
+  z-index: 1;
+}
+
+.expand-toggle:hover {
+  background: var(--accent-secondary);
+  transform: scale(1.05);
+}
+
+.expand-toggle:active {
+  transform: scale(0.95);
+}
+
+.save-button {
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 20px 48px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  outline: none;
+  min-width: 220px;
+  display: block;
+  margin: 0 auto;
+}
+
+.save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+@media (max-width: 768px) {
+  .reflection {
+    padding: 16px 0;
+  }
+
+  .controls-section {
+    padding: 16px 24px;
+    justify-content: center;
+  }
+
+  .cancel-button {
+    padding: 12px 20px;
+  }
+
+  .reflection-form {
+    padding: 28px 20px;
+  }
+
+  .question-section {
+    padding: 0;
+  }
+
+  .save-button {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .reflection-input {
+    padding: 16px;
+  }
+
+  .expand-toggle {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,41 @@
+
+.bulleted-view {
+  margin: 0;
+}
+
+.bulleted-list {
+  list-style: disc outside;
+  padding-left: 1.5em;
+  margin: 0 0 8px 0;
+}
+
+.bulleted-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.bulleted-list .placeholder {
+  list-style: none;
+  font-style: italic;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .bulleted-list {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .bulleted-list {
+    padding-left: 1.25em;
+  }
+
+  .bulleted-list li {
+    font-size: 0.95rem;
+  }
+}
